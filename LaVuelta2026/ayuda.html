@@ -1,0 +1,163 @@
+<!DOCTYPE HTML>
+
+<html lang="es">
+
+<head>
+    <!-- Datos que describen el documento -->
+    <meta charset="UTF-8" />
+    <title>LaVuelta2026:Ayuda</title>
+    <link rel="Icon" href="multimedia/favicon.ico" />
+
+    <meta name="author" content="Charlotte Antonella Gil Henriquez" />
+    <meta name="description" content="documento ayuda" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!--Enlace a las hojas de estilo-->
+    <link rel="stylesheet" type="text/css" href="estilo/estilo.css" />
+    <link rel="stylesheet" type="text/css" href="estilo/layout.css" />
+
+    <script src="js/menu.js" defer></script>
+    <script src="js/buscador.js" defer></script>
+</head>
+
+<body>
+    <!-- contenido de ayuda.html  -->
+    <header>
+        <h1>
+            <a href="index.html">LaVuelta2026</a>
+        </h1>
+        <button type="button" aria-label="Abrir menú de navegación" aria-expanded="false">☰</button>
+        <nav>
+            <a href="index.html" title="Ir al inicio de La Vuelta 2026">Inicio</a>
+            <a href="ciclista.html" title="Ir al ciclista">Ciclista</a>
+            <a href="equipo.html" title="Ir al equipo">Equipo</a>
+            <a href="etapa.html" title="Ir a la etapa">Etapa</a>
+            <a href="meteorologia.html" title="Ir a la meteorología">Meteorología</a>
+            <a href="clasificaciones.php" title="Ir a las clasificaciones">Clasificaciones</a>
+            <a href="juegos.html" title="Ir a los juegos">Juegos</a>
+            <a href="ayuda.html" title="Ir a la ayuda" aria-current="page">Ayuda</a>
+        </nav>
+    </header>
+
+    <!-- Herramientas -->
+    <div>
+        <search aria-label="Buscador">
+            <label for="busqueda">
+                <img src="multimedia/buscador.png" alt="icono lupa" />
+            </label>
+            <input type="search" id="busqueda" aria-label="Buscar" placeholder="Buscar..." />
+        </search>
+        <a href="php/admin.php" title="Acceso a la zona de administración">
+            <img src="multimedia/admin.png" alt="icono admin" />
+            Admin
+        </a>
+    </div>
+
+    <nav aria-label="migas">
+        <ol>
+            <li><a href="index.html">Inicio</a></li>
+            <li> >> </li>
+            <li>Ayuda</li>
+        </ol>
+    </nav>
+
+    <main>
+        <h2>
+            Ayuda
+        </h2>
+
+        <section>
+            <h3>
+                Ayuda
+            </h3>
+            <p>
+                La finalidad de este documento es guiar y orientar al usuario a través de la estructura del sitio web
+                LaVuelta2026, facilitando la comprensión de cada una de las secciones disponibles y del uso de
+                herramientas
+                como la navegación adaptable y el buscador integrado para seguir la competición ciclista.
+            </p>
+        </section>
+
+        <section>
+            <h3>
+                Inicio
+            </h3>
+            <p>
+                La página principal actúa como el escaparate principal del sitio web, ofreciendo un acceso rápido a las
+                secciones clave, la identidad visual y los aspectos más destacados de la edición actual de La Vuelta,
+                además de mostrar un carrusel de fotografías relacionadas con la competición y una sección de noticias
+                sobre La Vuelta Ciclista a España 2026 y el equipo Team Visma | Lease a Bike cargadas dinámicamente.
+            </p>
+        </section>
+
+        <section>
+            <h3>
+                Ciclista
+            </h3>
+            <p>
+                Esta sección está dedicada al seguimiento individual de los corredores principales, mostrando sus datos
+                personales, historial de equipos, resultados destacados de la temporada y contenido multimedia asociado.
+            </p>
+        </section>
+
+        <section>
+            <h3>
+                Clasificaciones
+            </h3>
+            <p>
+                Apartado destinado a consultar de forma estructurada las tablas de clasificación general, por puntos, de
+                la montaña y de los jóvenes actualizadas de la competición.
+            </p>
+        </section>
+
+        <section>
+            <h3>
+                Equipo
+            </h3>
+            <p>
+                Muestra la información detallada de las escuadras participantes, incluyendo la alineación oficial de
+                corredores, directores y enlaces a las webs oficiales de los equipos.
+            </p>
+        </section>
+
+        <section>
+            <h3>
+                Etapa
+            </h3>
+            <p>
+                Espacio interactivo centrado en la etapa (desde Almuñécar hasta Loja) a partir de la carga de su archivo
+                XML, mostrando los datos generales, clasificaciones, galerías multimedia, el perfil altimétrico en SVG y
+                un mapa dinámico con el recorrido KML y el marcador de salida.
+            </p>
+        </section>
+
+        <section>
+            <h3>
+                Juegos
+            </h3>
+            <p>
+                Área interactiva que incluye un formulario de preguntas y retos para poner a prueba los
+                conocimientos del usuario sobre las diferentes etapas de la competición.
+            </p>
+        </section>
+
+        <section>
+            <h3>
+                Meteorología
+            </h3>
+            <p>
+                Sección destinada a consultar las previsiones meteorológicas y las condiciones de las localidades de
+                salida y meta de las etapas mediante el uso de scripts específicos.
+            </p>
+        </section>
+    </main>
+
+    <footer>
+        <p>Charlotte A. Gil Henriquez</p>
+        <address><a href="mailto:uo308964@uniovi.es">uo308964@uniovi.es</a></address>
+
+    </footer>
+</body>
+
+</html>
