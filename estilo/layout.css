@@ -60,63 +60,85 @@ body {
     display: grid;
     grid-template-areas:
         "cabecera"
+        "herramientas"
         "migas"
         "contenido"
         "pie";
-    grid-template-rows: auto auto 1fr auto;
+    grid-template-rows: auto auto auto 1fr auto;
     margin: 0;
 }
 
 /* Especificidad 001 */
 header {
     grid-area: cabecera;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 0.5rem 1.5rem;
 }
 
 /* Especificidad 002 */
-header+nav {
+nav {
     grid-area: migas;
+
+    padding: 0 1.5rem;
 }
 
 /* Especificidad 001 */
 main {
     grid-area: contenido;
+
+    padding: 1.5rem;
 }
 
 /* Especificidad 001 */
 footer {
     grid-area: pie;
-}
-
-/* Especificidad 001 */
-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-
-/* Especificidad 001 */
-footer {
     display: flex;
     flex-direction: column;
     align-items: center;
+
+    padding: 1rem;
+
 }
 
+/*Especificidad 002*/
+header>button {
+    display: none;
+}
 
-@media screen and (max-width: 1024px) {
+/* Especificidad 003 */
+main > section > div {
+    width: 100%;
+    height: 45vh;
+    min-height: 20rem;
+}
+
+/* Especificidad: 011 */
+div:has(search) {
+    grid-area: herramientas;
+    display: flex;
+    justify-self: end;
+    padding: 0.25rem 0.5rem;
+    margin: 0.5rem 1.5rem 0.5rem 0;
+}
+
+/* Especificidad: 001 */
+search {
+    border: 1px solid;
+}
+
+@media screen and (max-width: 1024px) { /*Tablets*/
 
     /* Especificidad 012 */
     section:has(article) {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    /* Especificidad 001 */
-    header {
-        flex-direction: column;
+        grid-template-columns: repeat(2, 1fr); /* ADVERTENCIA: redefinicion de la propiedad con valor original repeat(4, 1fr) */
     }
 
     /* Especificidad 002 */
     header nav {
-        display: flex;
+        display: none;
         width: 100%;
         justify-content: space-evenly;
     }
@@ -126,73 +148,87 @@ footer {
         display: none;
     }
 
-    @media screen and (max-width: 768px) {
+    /* Especificidad 002 */
+    header>button {
+        display: block; /* ADVERTENCIA: redefinicion de la propiedad con valor original none */
+        margin-bottom: 0.5rem;
+    }
 
-        /* Especificidad 012 */
-        section:has(article) {
-            grid-template-columns: 1fr;
-        }
-
-        /* Especificidad 001 */
-        header {
-            flex-direction: column;
-        }
-
-        /* Especificidad 002 */
-        header nav {
-            flex-direction: column;
-        }
-
-        /* Especificidad 011 */
-        nav[aria-label="migas"] {
-            display: none;
-        }
+    /* Especificidad 012 */
+    header nav.abierto {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+    
+    /* Especificidad: 001, 011 */
+    header, div:has(search) {
+        flex-direction: column; /* ADVERTENCIA: redefinicion de la propiedad con valor original row */
     }
 }
 
-/*Especificidad: 001*/
-form{
+@media screen and (max-width: 768px) {/*Movil*/
+
+    /* Especificidad 012 */
+    section:has(article) {
+        grid-template-columns: 1fr; /* ADVERTENCIA: redefinicion de la propiedad con valor original repeat(2, 1fr) */
+    }
+    
+    /* Especificidad 003 */
+    article h2 + img {
+        width: 100%;
+        height: auto;
+    }
+    main > section > div {
+        height: 35vh; /* ADVERTENCIA: redefinicion de la propiedad con valor original 45vh */
+        min-height: 15rem; /* ADVERTENCIA: redefinicion de la propiedad con valor original 20rem */
+    }
+
+}
+
+/*Especificidad 001*/
+form {
     display: flex;
     flex-direction: column;
-  width: 100%;
-  max-width: 38rem;
-  margin: 0 auto;
+    width: 100%;
+    max-width: 38rem;
+    margin: 0 auto;
 }
 
-/*Especificidad: 002*/
-form > fieldset {
-  display: flex;
-  flex-direction: column;
-  gap: 1.25rem;
+/*Especificidad 002*/
+form>fieldset {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
 }
 
-/*Especificidad: 002*/
-fieldset > div {
-  display: flex;
-  flex-direction: column;
-  gap: 0.35rem;
-}
- 
-/*Especificidad: 012*/
-form > fieldset .bloque-radio-botones,
-form > fieldset .bloque-check-botones {
-  display: flex;
-  flex-direction: column;
-  gap: 0.35rem;
-  border: none;
-  padding: 0;
-  margin: 0;
+/*Especificidad 002*/
+fieldset>div {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
 }
 
-/*Especificidad: 013*/
-fieldset .bloque-radio-botones > div,
-fieldset .bloque-check-botones > div {
-  flex-direction: row;
-  gap: 0.6rem;
+/*Especificidad 012*/
+form>fieldset .bloque-radio-botones,
+form>fieldset .bloque-check-botones {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    border: none;
+    padding: 0;
+    margin: 0;
 }
 
-/*Especificidad: 002*/
+/*Especificidad 013*/
+fieldset .bloque-radio-botones>div,
+fieldset .bloque-check-botones>div {
+    flex-direction: row;
+    gap: 0.6rem;
+}
+
+/*Especificidad 002*/
 form button {
-  align-self: center;
-  width: max-content;
+    align-self: center;
+    width: max-content;
 }

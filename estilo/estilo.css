@@ -57,18 +57,18 @@ nav a[aria-current="page"] {
     text-decoration-line: none;
 }
 /* Especificidad: 003 */
-header + nav > ol {
+search + nav > ol {
     list-style: none;
     font-size: 0.8em;
 }
 
 /* Especificidad: 004 */
-header + nav > ol > li {
+search + nav > ol > li {
     display: inline;
 }
 
 /* Especificidad: 014 */
-header + nav > ol > li:last-child {
+search + nav > ol > li:last-child {
     font-weight: bold;
 }
 
@@ -99,5 +99,15 @@ color: var(--blanco);
 tr:has(th#Posicion-General),
 tr:has(th#Visctorias-General),
 tr:has(th#Maillots) {
-    background-color: var(--color-secundario); /* ADVERTENCIA: color de fondo las letras de header y footer --negro */
+    background-color: var(--color-secundario); /* ADVERTENCIA: color de fondo las letras de header y footer --color-secundario */
+}
+/* Especificidad: 011 */
+input[type="search"]{
+border: none;
+}
+
+/* Especificidad: 003 */
+search + nav > ol {
+    padding-left: 0; /* ADVERTENCIA: redefinicion de la propiedad con valor original por defecto del navegador */
+    margin: 0; /* ADVERTENCIA: redefinicion de la propiedad con valor original por defecto del navegador */
 }
