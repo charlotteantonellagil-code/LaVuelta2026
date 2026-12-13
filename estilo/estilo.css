@@ -106,8 +106,18 @@ input[type="search"]{
 border: none;
 }
 
-/* Especificidad: 003 */
-search + nav > ol {
+/* Especificidad: 012 */
+nav[aria-label="migas"] > ol {
     padding-left: 0; /* ADVERTENCIA: redefinicion de la propiedad con valor original por defecto del navegador */
+    list-style: none;
     margin: 0; /* ADVERTENCIA: redefinicion de la propiedad con valor original por defecto del navegador */
+}
+/* Especificidad: 013 */
+nav[aria-label="migas"] > ol > li {
+    display: inline;
+}
+
+/* Especificidad: 023 */
+nav[aria-label="migas"] > ol > li:last-child {
+    font-weight: bold;
 }
