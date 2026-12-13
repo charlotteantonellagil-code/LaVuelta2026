@@ -235,3 +235,8 @@ form button {
     align-self: center;
     width: max-content;
 }
+/* Especificidad: 001 */
+video {
+    max-width: 100%;
+    height: auto;
+}
